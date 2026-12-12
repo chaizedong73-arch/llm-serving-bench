@@ -1,0 +1,1382 @@
+{
+  "run_id": "http_bench_t4_20261212T125636Z",
+  "started_at_utc": "2026-12-12T12:56:36+00:00",
+  "json_relpath": "logs/http_bench_tinyllama_t4/http_bench.json",
+  "env": {
+    "probed_at_utc": "2026-12-12T12:56:15+00:00",
+    "git_commit": "37a49dcbfbd0e1777159036c78fb52c85b22c898",
+    "py_platform": "win32",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.9",
+    "python_executable": "<repo>/.venv/Scripts/python.exe",
+    "cpu_name": "AMD Ryzen 7 8745HS w/ Radeon 780M Graphics",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 15.3,
+    "gpu": {
+      "nvidia_cuda_available": false,
+      "notes": "CPU-only machine; no NVIDIA GPU. CUDA/Triton work is Colab T4 only."
+    },
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.5.5",
+      "psutil": "7.2.2"
+    },
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "wsl": {
+      "installed": true,
+      "distros_listing": "NAME STATE VERSION * Ubuntu Running 2"
+    },
+    "torch_num_threads": 4,
+    "torch_cuda_available": false,
+    "torch_mkldnn": true
+  },
+  "config": {
+    "model": ".models/TinyLlama-1.1B-Chat-v1.0",
+    "dtype": "float32",
+    "threads": 4,
+    "max_batch_size": 4,
+    "block_size": 16,
+    "num_blocks": 64,
+    "max_queue_size": 2,
+    "max_est_wait_ms": 8000.0,
+    "queue_policy": "sjf",
+    "prompt_dist": [
+      32,
+      64,
+      128,
+      192,
+      48,
+      96,
+      160,
+      224
+    ],
+    "gen_tokens": 12,
+    "concurrencies": [
+      1,
+      4,
+      8
+    ]
+  },
+  "modes": {
+    "unbounded_fifo": [
+      {
+        "mode": "unbounded_fifo",
+        "admin_cfg": {
+          "max_queue_size": 32,
+          "max_est_wait_ms": 0.0,
+          "queue_policy": "fifo"
+        },
+        "concurrency": 1,
+        "num_requests": 8,
+        "succeeded_200": 8,
+        "rejected_429": 0,
+        "errors_5xx": 0,
+        "errors_other": 0,
+        "reject_429_p95_ms": null,
+        "total_gen_tokens": 96,
+        "wall_ms": 156317.21,
+        "goodput_tok_s": 0.61,
+        "client_ttft_p50_ms": 5250.48,
+        "client_ttft_p95_ms": 9552.4,
+        "service_ttft_p50_ms": 5232.06,
+        "service_ttft_p95_ms": 9484.7,
+        "tpot_p50_ms": 1220.23,
+        "tpot_p95_ms": 1630.65,
+        "e2e_p50_ms": 20218.86,
+        "e2e_p95_ms": 25139.86,
+        "server_peak_rss_mb": 4039.8,
+        "pool_stats": {
+          "num_blocks": 64,
+          "block_size": 16,
+          "pool_mb": 44.0,
+          "peak_blocks_used": 15,
+          "peak_logical_mb": 10.312,
+          "total_allocs": 67,
+          "total_frees": 67,
+          "blocks_reused": 3,
+          "reuse_ratio": 0.0448,
+          "leaked_blocks": 0
+        },
+        "counters": {
+          "accepted": 8,
+          "completed": 8,
+          "rejected_queue_full": 0,
+          "rejected_slo_wait": 0,
+          "rejected_kv_busy": 0,
+          "rejected_oversized": 0,
+          "timed_out": 0,
+          "disconnected": 0
+        },
+        "records": [
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 32,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2777.56,
+            "client_tpot_ms": 1118.21,
+            "client_e2e_ms": 15080.23,
+            "service_ttft_ms": 2713.86,
+            "done": {
+              "req_id": "http-bd46f204e5",
+              "prompt_tokens": 32,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2713.86,
+              "burst_ttft_ms": 2720.98,
+              "tpot_ms": 1118.44,
+              "e2e_ms": 15023.87
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 64,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2925.36,
+            "client_tpot_ms": 990.37,
+            "client_e2e_ms": 13820.72,
+            "service_ttft_ms": 2911.67,
+            "done": {
+              "req_id": "http-3ea39cc067",
+              "prompt_tokens": 64,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2911.67,
+              "burst_ttft_ms": 2913.98,
+              "tpot_ms": 990.36,
+              "e2e_ms": 13807.91
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 128,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 5446.3,
+            "client_tpot_ms": 1198.53,
+            "client_e2e_ms": 18633.34,
+            "service_ttft_ms": 5435.52,
+            "done": {
+              "req_id": "http-7501fc6275",
+              "prompt_tokens": 128,
+              "gen_tokens": 12,
+              "service_ttft_ms": 5435.52,
+              "burst_ttft_ms": 5436.43,
+              "tpot_ms": 1198.81,
+              "e2e_ms": 18623.31
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 192,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 8130.21,
+            "client_tpot_ms": 1241.93,
+            "client_e2e_ms": 21804.39,
+            "service_ttft_ms": 8069.23,
+            "done": {
+              "req_id": "http-d0d96890f2",
+              "prompt_tokens": 192,
+              "gen_tokens": 12,
+              "service_ttft_ms": 8069.23,
+              "burst_ttft_ms": 8071.58,
+              "tpot_ms": 1244.54,
+              "e2e_ms": 21761.56
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 48,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2868.53,
+            "client_tpot_ms": 1055.93,
+            "client_e2e_ms": 14486.69,
+            "service_ttft_ms": 2799.53,
+            "done": {
+              "req_id": "http-2e8e1e7d8c",
+              "prompt_tokens": 48,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2799.53,
+              "burst_ttft_ms": 2802.45,
+              "tpot_ms": 1056.35,
+              "e2e_ms": 14422.31
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 96,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 5054.65,
+            "client_tpot_ms": 1592.57,
+            "client_e2e_ms": 22578.82,
+            "service_ttft_ms": 5028.59,
+            "done": {
+              "req_id": "http-19c5cae96e",
+              "prompt_tokens": 96,
+              "gen_tokens": 12,
+              "service_ttft_ms": 5028.59,
+              "burst_ttft_ms": 5029.31,
+              "tpot_ms": 1592.75,
+              "e2e_ms": 22549.58
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 160,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 7395.36,
+            "client_tpot_ms": 1651.16,
+            "client_e2e_ms": 25570.12,
+            "service_ttft_ms": 7379.51,
+            "done": {
+              "req_id": "http-289df70943",
+              "prompt_tokens": 160,
+              "gen_tokens": 12,
+              "service_ttft_ms": 7379.51,
+              "burst_ttft_ms": 7380.69,
+              "tpot_ms": 1651.5,
+              "e2e_ms": 25547.14
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 224,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 10318.19,
+            "client_tpot_ms": 1273.83,
+            "client_e2e_ms": 24340.81,
+            "service_ttft_ms": 10246.87,
+            "done": {
+              "req_id": "http-25b5dc2cdf",
+              "prompt_tokens": 224,
+              "gen_tokens": 12,
+              "service_ttft_ms": 10246.87,
+              "burst_ttft_ms": 10253.21,
+              "tpot_ms": 1274.06,
+              "e2e_ms": 24267.85
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "mode": "unbounded_fifo",
+        "admin_cfg": {
+          "max_queue_size": 32,
+          "max_est_wait_ms": 0.0,
+          "queue_policy": "fifo"
+        },
+        "concurrency": 4,
+        "num_requests": 8,
+        "succeeded_200": 8,
+        "rejected_429": 0,
+        "errors_5xx": 0,
+        "errors_other": 0,
+        "reject_429_p95_ms": null,
+        "total_gen_tokens": 96,
+        "wall_ms": 72988.19,
+        "goodput_tok_s": 1.32,
+        "client_ttft_p50_ms": 10336.24,
+        "client_ttft_p95_ms": 20991.83,
+        "service_ttft_p50_ms": 4809.05,
+        "service_ttft_p95_ms": 7298.18,
+        "tpot_p50_ms": 2377.34,
+        "tpot_p95_ms": 2936.59,
+        "e2e_p50_ms": 36490.42,
+        "e2e_p95_ms": 36642.28,
+        "server_peak_rss_mb": 4110.3,
+        "pool_stats": {
+          "num_blocks": 64,
+          "block_size": 16,
+          "pool_mb": 44.0,
+          "peak_blocks_used": 37,
+          "peak_logical_mb": 25.438,
+          "total_allocs": 67,
+          "total_frees": 67,
+          "blocks_reused": 3,
+          "reuse_ratio": 0.0448,
+          "leaked_blocks": 0
+        },
+        "counters": {
+          "accepted": 8,
+          "completed": 8,
+          "rejected_queue_full": 0,
+          "rejected_slo_wait": 0,
+          "rejected_kv_busy": 0,
+          "rejected_oversized": 0,
+          "timed_out": 0,
+          "disconnected": 0
+        },
+        "records": [
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 32,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2912.83,
+            "client_tpot_ms": 2931.02,
+            "client_e2e_ms": 35174.45,
+            "service_ttft_ms": 2872.62,
+            "done": {
+              "req_id": "http-5fe5fd59e2",
+              "prompt_tokens": 32,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2872.62,
+              "burst_ttft_ms": 2875.52,
+              "tpot_ms": 2931.25,
+              "e2e_ms": 35119.29
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 64,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 7019.63,
+            "client_tpot_ms": 2684.61,
+            "client_e2e_ms": 36553.05,
+            "service_ttft_ms": 2993.06,
+            "done": {
+              "req_id": "http-f425ac6bf6",
+              "prompt_tokens": 64,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2993.06,
+              "burst_ttft_ms": 6966.28,
+              "tpot_ms": 2684.69,
+              "e2e_ms": 36497.84
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 128,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 12073.27,
+            "client_tpot_ms": 2225.16,
+            "client_e2e_ms": 36554.36,
+            "service_ttft_ms": 5049.29,
+            "done": {
+              "req_id": "http-fa740f1f49",
+              "prompt_tokens": 128,
+              "gen_tokens": 12,
+              "service_ttft_ms": 5049.29,
+              "burst_ttft_ms": 12006.31,
+              "tpot_ms": 2225.61,
+              "e2e_ms": 36487.98
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 192,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 18964.35,
+            "client_tpot_ms": 1598.97,
+            "client_e2e_ms": 36556.17,
+            "service_ttft_ms": 6889.61,
+            "done": {
+              "req_id": "http-d3eae34443",
+              "prompt_tokens": 192,
+              "gen_tokens": 12,
+              "service_ttft_ms": 6889.61,
+              "burst_ttft_ms": 18896.45,
+              "tpot_ms": 1598.76,
+              "e2e_ms": 36482.76
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 48,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 4350.74,
+            "client_tpot_ms": 2939.59,
+            "client_e2e_ms": 36688.65,
+            "service_ttft_ms": 2971.26,
+            "done": {
+              "req_id": "http-ff327c6258",
+              "prompt_tokens": 48,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2971.26,
+              "burst_ttft_ms": 4206.57,
+              "tpot_ms": 2939.66,
+              "e2e_ms": 36542.82
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 96,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 8599.2,
+            "client_tpot_ms": 2529.51,
+            "client_e2e_ms": 36427.22,
+            "service_ttft_ms": 4568.81,
+            "done": {
+              "req_id": "http-bb0de43641",
+              "prompt_tokens": 96,
+              "gen_tokens": 12,
+              "service_ttft_ms": 4568.81,
+              "burst_ttft_ms": 8589.68,
+              "tpot_ms": 2529.47,
+              "e2e_ms": 36413.82
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 160,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 14562.17,
+            "client_tpot_ms": 1987.24,
+            "client_e2e_ms": 36427.49,
+            "service_ttft_ms": 5965.64,
+            "done": {
+              "req_id": "http-282d744c6d",
+              "prompt_tokens": 160,
+              "gen_tokens": 12,
+              "service_ttft_ms": 5965.64,
+              "burst_ttft_ms": 14548.98,
+              "tpot_ms": 1987.04,
+              "e2e_ms": 36406.44
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 224,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 22083.55,
+            "client_tpot_ms": 1303.69,
+            "client_e2e_ms": 36427.78,
+            "service_ttft_ms": 7518.18,
+            "done": {
+              "req_id": "http-9cce211b59",
+              "prompt_tokens": 224,
+              "gen_tokens": 12,
+              "service_ttft_ms": 7518.18,
+              "burst_ttft_ms": 22062.35,
+              "tpot_ms": 1303.52,
+              "e2e_ms": 36401.07
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "mode": "unbounded_fifo",
+        "admin_cfg": {
+          "max_queue_size": 32,
+          "max_est_wait_ms": 0.0,
+          "queue_policy": "fifo"
+        },
+        "concurrency": 8,
+        "num_requests": 8,
+        "succeeded_200": 7,
+        "rejected_429": 1,
+        "errors_5xx": 0,
+        "errors_other": 0,
+        "reject_429_p95_ms": 120.36,
+        "total_gen_tokens": 84,
+        "wall_ms": 104574.11,
+        "goodput_tok_s": 0.8,
+        "client_ttft_p50_ms": 16790.89,
+        "client_ttft_p95_ms": 55137.77,
+        "service_ttft_p50_ms": 4775.8,
+        "service_ttft_p95_ms": 8392.53,
+        "tpot_p50_ms": 3375.31,
+        "tpot_p95_ms": 5442.16,
+        "e2e_p50_ms": 43006.74,
+        "e2e_p95_ms": 104556.86,
+        "server_peak_rss_mb": 4112.1,
+        "pool_stats": {
+          "num_blocks": 64,
+          "block_size": 16,
+          "pool_mb": 44.0,
+          "peak_blocks_used": 31,
+          "peak_logical_mb": 21.312,
+          "total_allocs": 52,
+          "total_frees": 52,
+          "blocks_reused": 0,
+          "reuse_ratio": 0.0,
+          "leaked_blocks": 0
+        },
+        "counters": {
+          "accepted": 7,
+          "completed": 7,
+          "rejected_queue_full": 0,
+          "rejected_slo_wait": 0,
+          "rejected_kv_busy": 1,
+          "rejected_oversized": 0,
+          "timed_out": 0,
+          "disconnected": 0
+        },
+        "records": [
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 32,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2096.77,
+            "client_tpot_ms": 3091.0,
+            "client_e2e_ms": 36136.76,
+            "service_ttft_ms": 2078.9,
+            "done": {
+              "req_id": "http-adba3c1956",
+              "prompt_tokens": 32,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2078.9,
+              "burst_ttft_ms": 2080.45,
+              "tpot_ms": 3090.83,
+              "e2e_ms": 36079.56
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 64,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 5870.3,
+            "client_tpot_ms": 3375.31,
+            "client_e2e_ms": 43001.9,
+            "service_ttft_ms": 2837.59,
+            "done": {
+              "req_id": "http-51fb758c7a",
+              "prompt_tokens": 64,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2837.59,
+              "burst_ttft_ms": 5806.37,
+              "tpot_ms": 3375.37,
+              "e2e_ms": 42935.42
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 128,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 10649.13,
+            "client_tpot_ms": 2940.91,
+            "client_e2e_ms": 43005.26,
+            "service_ttft_ms": 4775.8,
+            "done": {
+              "req_id": "http-172e93ebaf",
+              "prompt_tokens": 128,
+              "gen_tokens": 12,
+              "service_ttft_ms": 4775.8,
+              "burst_ttft_ms": 10573.82,
+              "tpot_ms": 2941.1,
+              "e2e_ms": 42925.95
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 192,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 16790.89,
+            "client_tpot_ms": 2382.74,
+            "client_e2e_ms": 43006.74,
+            "service_ttft_ms": 6143.49,
+            "done": {
+              "req_id": "http-3dff31df32",
+              "prompt_tokens": 192,
+              "gen_tokens": 12,
+              "service_ttft_ms": 6143.49,
+              "burst_ttft_ms": 16710.0,
+              "tpot_ms": 2382.4,
+              "e2e_ms": 42916.44
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 48,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 40456.69,
+            "client_tpot_ms": 5593.44,
+            "client_e2e_ms": 102163.07,
+            "service_ttft_ms": 4345.29,
+            "done": {
+              "req_id": "http-9c6a95672d",
+              "prompt_tokens": 48,
+              "gen_tokens": 12,
+              "service_ttft_ms": 4345.29,
+              "burst_ttft_ms": 40366.81,
+              "tpot_ms": 5593.45,
+              "e2e_ms": 101894.72
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 96,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 48560.83,
+            "client_tpot_ms": 5089.19,
+            "client_e2e_ms": 104548.41,
+            "service_ttft_ms": 5558.3,
+            "done": {
+              "req_id": "http-9fdb3dcbc8",
+              "prompt_tokens": 96,
+              "gen_tokens": 12,
+              "service_ttft_ms": 5558.3,
+              "burst_ttft_ms": 48464.02,
+              "tpot_ms": 5089.24,
+              "e2e_ms": 104445.6
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 160,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 57956.46,
+            "client_tpot_ms": 4235.14,
+            "client_e2e_ms": 104560.48,
+            "service_ttft_ms": 9356.4,
+            "done": {
+              "req_id": "http-d063cc649a",
+              "prompt_tokens": 160,
+              "gen_tokens": 12,
+              "service_ttft_ms": 9356.4,
+              "burst_ttft_ms": 57818.05,
+              "tpot_ms": 4238.5,
+              "e2e_ms": 104441.56
+            },
+            "error": null
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "kv_pool_busy",
+            "retry_after": "6",
+            "prompt_len": 224,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "kv_pool_busy",
+                "committed_blocks": 52,
+                "needed_blocks": 15,
+                "pool_blocks": 64
+              }
+            },
+            "e2e_ms": 120.36
+          }
+        ]
+      }
+    ],
+    "admission_controlled": [
+      {
+        "mode": "admission_controlled",
+        "admin_cfg": {
+          "max_queue_size": 2,
+          "max_est_wait_ms": 8000.0,
+          "queue_policy": "sjf"
+        },
+        "concurrency": 1,
+        "num_requests": 8,
+        "succeeded_200": 8,
+        "rejected_429": 0,
+        "errors_5xx": 0,
+        "errors_other": 0,
+        "reject_429_p95_ms": null,
+        "total_gen_tokens": 96,
+        "wall_ms": 240491.67,
+        "goodput_tok_s": 0.4,
+        "client_ttft_p50_ms": 8064.39,
+        "client_ttft_p95_ms": 9232.54,
+        "service_ttft_p50_ms": 7721.05,
+        "service_ttft_p95_ms": 9138.66,
+        "tpot_p50_ms": 1450.97,
+        "tpot_p95_ms": 4386.17,
+        "e2e_p50_ms": 24621.65,
+        "e2e_p95_ms": 56921.83,
+        "server_peak_rss_mb": 4066.9,
+        "pool_stats": {
+          "num_blocks": 64,
+          "block_size": 16,
+          "pool_mb": 44.0,
+          "peak_blocks_used": 15,
+          "peak_logical_mb": 10.312,
+          "total_allocs": 67,
+          "total_frees": 67,
+          "blocks_reused": 3,
+          "reuse_ratio": 0.0448,
+          "leaked_blocks": 0
+        },
+        "counters": {
+          "accepted": 8,
+          "completed": 8,
+          "rejected_queue_full": 0,
+          "rejected_slo_wait": 0,
+          "rejected_kv_busy": 0,
+          "rejected_oversized": 0,
+          "timed_out": 0,
+          "disconnected": 0
+        },
+        "records": [
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 32,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 8131.25,
+            "client_tpot_ms": 4947.85,
+            "client_e2e_ms": 62843.78,
+            "service_ttft_ms": 7961.21,
+            "done": {
+              "req_id": "http-ae1c74f10e",
+              "prompt_tokens": 32,
+              "gen_tokens": 12,
+              "service_ttft_ms": 7961.21,
+              "burst_ttft_ms": 7978.7,
+              "tpot_ms": 4936.67,
+              "e2e_ms": 62282.12
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 64,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 7997.52,
+            "client_tpot_ms": 1709.65,
+            "client_e2e_ms": 26822.68,
+            "service_ttft_ms": 7480.88,
+            "done": {
+              "req_id": "http-98016b2b0d",
+              "prompt_tokens": 64,
+              "gen_tokens": 12,
+              "service_ttft_ms": 7480.88,
+              "burst_ttft_ms": 7513.59,
+              "tpot_ms": 1709.8,
+              "e2e_ms": 26321.43
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 128,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 9109.88,
+            "client_tpot_ms": 3343.06,
+            "client_e2e_ms": 45923.93,
+            "service_ttft_ms": 8871.28,
+            "done": {
+              "req_id": "http-e9990d8146",
+              "prompt_tokens": 128,
+              "gen_tokens": 12,
+              "service_ttft_ms": 8871.28,
+              "burst_ttft_ms": 8878.77,
+              "tpot_ms": 3347.91,
+              "e2e_ms": 45705.74
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 192,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 8545.67,
+            "client_tpot_ms": 2548.14,
+            "client_e2e_ms": 36591.1,
+            "service_ttft_ms": 8342.79,
+            "done": {
+              "req_id": "http-6ed1a5c9f9",
+              "prompt_tokens": 192,
+              "gen_tokens": 12,
+              "service_ttft_ms": 8342.79,
+              "burst_ttft_ms": 8355.08,
+              "tpot_ms": 2548.25,
+              "e2e_ms": 36385.83
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 48,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2793.12,
+            "client_tpot_ms": 885.19,
+            "client_e2e_ms": 12532.87,
+            "service_ttft_ms": 2704.46,
+            "done": {
+              "req_id": "http-53a9746d75",
+              "prompt_tokens": 48,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2704.46,
+              "burst_ttft_ms": 2709.85,
+              "tpot_ms": 885.08,
+              "e2e_ms": 12445.72
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 96,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 3849.51,
+            "client_tpot_ms": 1047.43,
+            "client_e2e_ms": 15374.31,
+            "service_ttft_ms": 3839.15,
+            "done": {
+              "req_id": "http-ef5c0a5f8c",
+              "prompt_tokens": 96,
+              "gen_tokens": 12,
+              "service_ttft_ms": 3839.15,
+              "burst_ttft_ms": 3839.86,
+              "tpot_ms": 1047.51,
+              "e2e_ms": 15362.47
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 160,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 6128.12,
+            "client_tpot_ms": 1076.3,
+            "client_e2e_ms": 17970.79,
+            "service_ttft_ms": 6108.57,
+            "done": {
+              "req_id": "http-99ab01c503",
+              "prompt_tokens": 160,
+              "gen_tokens": 12,
+              "service_ttft_ms": 6108.57,
+              "burst_ttft_ms": 6110.76,
+              "tpot_ms": 1076.53,
+              "e2e_ms": 17952.63
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 224,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 9298.59,
+            "client_tpot_ms": 1192.29,
+            "client_e2e_ms": 22420.63,
+            "service_ttft_ms": 9282.63,
+            "done": {
+              "req_id": "http-7c92e1cd59",
+              "prompt_tokens": 224,
+              "gen_tokens": 12,
+              "service_ttft_ms": 9282.63,
+              "burst_ttft_ms": 9283.57,
+              "tpot_ms": 1192.36,
+              "e2e_ms": 22399.54
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "mode": "admission_controlled",
+        "admin_cfg": {
+          "max_queue_size": 2,
+          "max_est_wait_ms": 8000.0,
+          "queue_policy": "sjf"
+        },
+        "concurrency": 4,
+        "num_requests": 8,
+        "succeeded_200": 2,
+        "rejected_429": 6,
+        "errors_5xx": 0,
+        "errors_other": 0,
+        "reject_429_p95_ms": 110.75,
+        "total_gen_tokens": 24,
+        "wall_ms": 18021.8,
+        "goodput_tok_s": 1.33,
+        "client_ttft_p50_ms": 4897.51,
+        "client_ttft_p95_ms": 6949.29,
+        "service_ttft_p50_ms": 2916.57,
+        "service_ttft_p95_ms": 3244.16,
+        "tpot_p50_ms": 1129.32,
+        "tpot_p95_ms": 1258.86,
+        "e2e_p50_ms": 17329.38,
+        "e2e_p95_ms": 17949.97,
+        "server_peak_rss_mb": 4007.9,
+        "pool_stats": {
+          "num_blocks": 64,
+          "block_size": 16,
+          "pool_mb": 44.0,
+          "peak_blocks_used": 8,
+          "peak_logical_mb": 5.5,
+          "total_allocs": 8,
+          "total_frees": 8,
+          "blocks_reused": 0,
+          "reuse_ratio": 0.0,
+          "leaked_blocks": 0
+        },
+        "counters": {
+          "accepted": 2,
+          "completed": 2,
+          "rejected_queue_full": 0,
+          "rejected_slo_wait": 6,
+          "rejected_kv_busy": 0,
+          "rejected_oversized": 0,
+          "timed_out": 0,
+          "disconnected": 0
+        },
+        "records": [
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 32,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2617.74,
+            "client_tpot_ms": 1273.25,
+            "client_e2e_ms": 16639.84,
+            "service_ttft_ms": 2552.58,
+            "done": {
+              "req_id": "http-c2382ffdd6",
+              "prompt_tokens": 32,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2552.58,
+              "burst_ttft_ms": 2555.48,
+              "tpot_ms": 1273.51,
+              "e2e_ms": 16564.07
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 64,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 7177.27,
+            "client_tpot_ms": 985.38,
+            "client_e2e_ms": 18018.92,
+            "service_ttft_ms": 3280.56,
+            "done": {
+              "req_id": "http-2e14527a87",
+              "prompt_tokens": 64,
+              "gen_tokens": 12,
+              "service_ttft_ms": 3280.56,
+              "burst_ttft_ms": 7068.44,
+              "tpot_ms": 987.0,
+              "e2e_ms": 17925.45
+            },
+            "error": null
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "14",
+            "prompt_len": 128,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 13565.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 108.21
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "14",
+            "prompt_len": 192,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 13565.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 111.59
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "14",
+            "prompt_len": 48,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 13565.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 14.83
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "14",
+            "prompt_len": 96,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 13565.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 19.75
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "14",
+            "prompt_len": 160,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 13565.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 22.92
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "14",
+            "prompt_len": 224,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 13565.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 18.14
+          }
+        ]
+      },
+      {
+        "mode": "admission_controlled",
+        "admin_cfg": {
+          "max_queue_size": 2,
+          "max_est_wait_ms": 8000.0,
+          "queue_policy": "sjf"
+        },
+        "concurrency": 8,
+        "num_requests": 8,
+        "succeeded_200": 2,
+        "rejected_429": 6,
+        "errors_5xx": 0,
+        "errors_other": 0,
+        "reject_429_p95_ms": 124.11,
+        "total_gen_tokens": 24,
+        "wall_ms": 15948.86,
+        "goodput_tok_s": 1.5,
+        "client_ttft_p50_ms": 4670.54,
+        "client_ttft_p95_ms": 6724.86,
+        "service_ttft_p50_ms": 2764.87,
+        "service_ttft_p95_ms": 3164.7,
+        "tpot_p50_ms": 983.19,
+        "tpot_p95_ms": 1132.45,
+        "e2e_p50_ms": 15491.97,
+        "e2e_p95_ms": 15899.96,
+        "server_peak_rss_mb": 4010.6,
+        "pool_stats": {
+          "num_blocks": 64,
+          "block_size": 16,
+          "pool_mb": 44.0,
+          "peak_blocks_used": 8,
+          "peak_logical_mb": 5.5,
+          "total_allocs": 8,
+          "total_frees": 8,
+          "blocks_reused": 0,
+          "reuse_ratio": 0.0,
+          "leaked_blocks": 0
+        },
+        "counters": {
+          "accepted": 2,
+          "completed": 2,
+          "rejected_queue_full": 0,
+          "rejected_slo_wait": 6,
+          "rejected_kv_busy": 0,
+          "rejected_oversized": 0,
+          "timed_out": 0,
+          "disconnected": 0
+        },
+        "records": [
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 32,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 2387.96,
+            "client_tpot_ms": 1149.03,
+            "client_e2e_ms": 15038.65,
+            "service_ttft_ms": 2320.61,
+            "done": {
+              "req_id": "http-fe0fc375cb",
+              "prompt_tokens": 32,
+              "gen_tokens": 12,
+              "service_ttft_ms": 2320.61,
+              "burst_ttft_ms": 2326.55,
+              "tpot_ms": 1148.82,
+              "e2e_ms": 14963.6
+            },
+            "error": null
+          },
+          {
+            "status_code": 200,
+            "reject_reason": null,
+            "retry_after": null,
+            "prompt_len": 64,
+            "max_new_tokens": 12,
+            "tokens_received": 12,
+            "client_ttft_ms": 6953.12,
+            "client_tpot_ms": 817.35,
+            "client_e2e_ms": 15945.29,
+            "service_ttft_ms": 3209.13,
+            "done": {
+              "req_id": "http-57d5eb719a",
+              "prompt_tokens": 64,
+              "gen_tokens": 12,
+              "service_ttft_ms": 3209.13,
+              "burst_ttft_ms": 6865.49,
+              "tpot_ms": 817.57,
+              "e2e_ms": 15858.76
+            },
+            "error": null
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "10",
+            "prompt_len": 128,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 9688.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 102.73
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "10",
+            "prompt_len": 192,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 9688.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 105.07
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "10",
+            "prompt_len": 48,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 9688.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 120.93
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "10",
+            "prompt_len": 96,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 9688.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 120.77
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "10",
+            "prompt_len": 160,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 9688.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 120.71
+          },
+          {
+            "status_code": 429,
+            "reject_reason": "slo_wait_exceeded",
+            "retry_after": "10",
+            "prompt_len": 224,
+            "max_new_tokens": 12,
+            "tokens_received": 0,
+            "error": {
+              "detail": {
+                "error": "slo_wait_exceeded",
+                "est_wait_ms": 9688.6,
+                "max_est_wait_ms": 8000.0,
+                "in_flight": 2,
+                "max_batch_size": 4
+              }
+            },
+            "e2e_ms": 125.17
+          }
+        ]
+      }
+    ]
+  },
+  "fault_injection": []
+}

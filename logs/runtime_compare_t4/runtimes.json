@@ -1,0 +1,297 @@
+{
+  "run_id": "runtime_compare_t4_20261212T124146Z",
+  "started_at_utc": "2026-12-12T12:41:46+00:00",
+  "json_relpath": "logs/runtime_compare_t4/runtimes.json",
+  "env": {
+    "probed_at_utc": "2026-12-12T12:37:41+00:00",
+    "git_commit": "37a49dcbfbd0e1777159036c78fb52c85b22c898",
+    "py_platform": "win32",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.9",
+    "python_executable": "<repo>/.venv/Scripts/python.exe",
+    "cpu_name": "AMD Ryzen 7 8745HS w/ Radeon 780M Graphics",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 15.3,
+    "gpu": {
+      "nvidia_cuda_available": false,
+      "notes": "CPU-only machine; no NVIDIA GPU. CUDA/Triton work is Colab T4 only."
+    },
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.5.5",
+      "psutil": "7.2.2"
+    },
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "wsl": {
+      "installed": true,
+      "distros_listing": "NAME STATE VERSION * Ubuntu Running 2"
+    },
+    "torch_num_threads": 4,
+    "torch_cuda_available": false,
+    "torch_mkldnn": true
+  },
+  "config": {
+    "model": ".models/Qwen2.5-0.5B-Instruct",
+    "threads": 4,
+    "prompt_dist": [
+      32,
+      64,
+      128,
+      192
+    ],
+    "gen_tokens": 20
+  },
+  "onnx_export_s": 64.38,
+  "rows": [
+    {
+      "name": "hf_generate_b1_fp32",
+      "max_batch_size": 1,
+      "wall_ms": 48625.39,
+      "system_throughput_tok_s": 1.65,
+      "service_ttft_p50_ms": 1781.39,
+      "service_ttft_p95_ms": 2346.84,
+      "burst_ttft_p50_ms": 19195.33,
+      "burst_ttft_p95_ms": 36484.99,
+      "tpot_p50_ms": 548.38,
+      "tpot_p95_ms": 561.48,
+      "burst_e2e_p50_ms": 29710.48,
+      "burst_e2e_p95_ms": 46736.42,
+      "peak_rss_mb": 2109.5,
+      "rss_delta_mb": 16.7,
+      "records": [
+        {
+          "req_id": "rt-r00-p32",
+          "prompt_tokens": 32,
+          "gen_tokens": 20,
+          "service_ttft_ms": 926.39,
+          "burst_ttft_ms": 928.48,
+          "tpot_ms": 552.99,
+          "service_e2e_ms": 11433.5,
+          "burst_e2e_ms": 11435.59
+        },
+        {
+          "req_id": "rt-r01-p64",
+          "prompt_tokens": 64,
+          "gen_tokens": 20,
+          "service_ttft_ms": 1252.41,
+          "burst_ttft_ms": 12691.64,
+          "tpot_ms": 562.98,
+          "service_e2e_ms": 11949.24,
+          "burst_e2e_ms": 23388.47
+        },
+        {
+          "req_id": "rt-r02-p128",
+          "prompt_tokens": 128,
+          "gen_tokens": 20,
+          "service_ttft_ms": 2310.36,
+          "burst_ttft_ms": 25699.03,
+          "tpot_ms": 543.78,
+          "service_e2e_ms": 12643.81,
+          "burst_e2e_ms": 36032.48
+        },
+        {
+          "req_id": "rt-r03-p192",
+          "prompt_tokens": 192,
+          "gen_tokens": 20,
+          "service_ttft_ms": 2353.28,
+          "burst_ttft_ms": 38388.39,
+          "tpot_ms": 538.78,
+          "service_e2e_ms": 12590.23,
+          "burst_e2e_ms": 48625.35
+        }
+      ],
+      "runtime": "PyTorch 2.15.0+cpu / HF",
+      "dtype": "float32",
+      "batch_size": 1,
+      "exact_req_match": "基准"
+    },
+    {
+      "name": "paged_cb_b4_fp32",
+      "max_batch_size": 4,
+      "block_size": 16,
+      "wall_ms": 25749.85,
+      "system_throughput_tok_s": 3.11,
+      "service_ttft_p50_ms": 2003.51,
+      "service_ttft_p95_ms": 3288.85,
+      "burst_ttft_p50_ms": 3914.38,
+      "burst_ttft_p95_ms": 8083.74,
+      "tpot_p50_ms": 1149.08,
+      "tpot_p95_ms": 1282.37,
+      "burst_e2e_p50_ms": 25746.81,
+      "burst_e2e_p95_ms": 25746.81,
+      "peak_rss_mb": 2258.4,
+      "rss_delta_mb": 123.9,
+      "exact_req_match": "4/4",
+      "exact_tok_match": "80/80",
+      "pool_stats": {
+        "num_blocks": 56,
+        "block_size": 16,
+        "pool_mb": 21.0,
+        "peak_blocks_used": 34,
+        "peak_logical_mb": 12.75,
+        "total_allocs": 34,
+        "total_frees": 34,
+        "blocks_reused": 0,
+        "reuse_ratio": 0.0,
+        "leaked_blocks": 0
+      },
+      "records": [
+        {
+          "req_id": "rt-r00-p32",
+          "prompt_tokens": 32,
+          "gen_tokens": 20,
+          "service_ttft_ms": 1156.11,
+          "burst_ttft_ms": 1156.37,
+          "tpot_ms": 1294.23,
+          "service_e2e_ms": 25746.55,
+          "burst_e2e_ms": 25746.81,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "rt-r01-p64",
+          "prompt_tokens": 64,
+          "gen_tokens": 20,
+          "service_ttft_ms": 1501.66,
+          "burst_ttft_ms": 2658.31,
+          "tpot_ms": 1215.18,
+          "service_e2e_ms": 24590.16,
+          "burst_e2e_ms": 25746.81,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "rt-r02-p128",
+          "prompt_tokens": 128,
+          "gen_tokens": 20,
+          "service_ttft_ms": 2505.35,
+          "burst_ttft_ms": 5170.45,
+          "tpot_ms": 1082.97,
+          "service_e2e_ms": 23081.71,
+          "burst_e2e_ms": 25746.81,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "rt-r03-p192",
+          "prompt_tokens": 192,
+          "gen_tokens": 20,
+          "service_ttft_ms": 3427.12,
+          "burst_ttft_ms": 8597.85,
+          "tpot_ms": 902.58,
+          "service_e2e_ms": 20576.08,
+          "burst_e2e_ms": 25746.81,
+          "exact_match_hf": true
+        }
+      ],
+      "runtime": "Self-built Paged KV + CB",
+      "dtype": "float32",
+      "batch_size": 4
+    },
+    {
+      "name": "onnxruntime_b1_fp32",
+      "runtime": "ONNX Runtime 1.32.0 (CPUExecutionProvider)",
+      "dtype": "float32",
+      "batch_size": 1,
+      "load_ms": 23219.6,
+      "wall_ms": 31498.06,
+      "system_throughput_tok_s": 2.54,
+      "service_ttft_p50_ms": 931.47,
+      "service_ttft_p95_ms": 1443.94,
+      "tpot_p50_ms": 363.06,
+      "tpot_p95_ms": 375.02,
+      "peak_rss_mb": 2697.3,
+      "exact_req_match": "4/4",
+      "exact_tok_match": "80/80",
+      "records": [
+        {
+          "req_id": "rt-r00-p32",
+          "prompt_tokens": 32,
+          "gen_tokens": 20,
+          "service_ttft_ms": 440.36,
+          "tpot_ms": 377.08,
+          "e2e_ms": 7604.9,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "rt-r01-p64",
+          "prompt_tokens": 64,
+          "gen_tokens": 20,
+          "service_ttft_ms": 704.08,
+          "tpot_ms": 363.33,
+          "e2e_ms": 7607.26,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "rt-r02-p128",
+          "prompt_tokens": 128,
+          "gen_tokens": 20,
+          "service_ttft_ms": 1158.86,
+          "tpot_ms": 362.79,
+          "e2e_ms": 8051.93,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "rt-r03-p192",
+          "prompt_tokens": 192,
+          "gen_tokens": 20,
+          "service_ttft_ms": 1494.25,
+          "tpot_ms": 354.65,
+          "e2e_ms": 8232.69,
+          "exact_match_hf": true
+        }
+      ]
+    },
+    {
+      "name": "llamacpp_b1_q4km",
+      "runtime": "llama.cpp (KoboldCpp v1.125.1 CPU)",
+      "dtype": "Q4_K_M (4-bit GGUF)",
+      "batch_size": 1,
+      "wall_ms": 10982.75,
+      "system_throughput_tok_s": 6.83,
+      "service_ttft_p50_ms": 841.7,
+      "service_ttft_p95_ms": 998.78,
+      "tpot_p50_ms": 107.61,
+      "tpot_p95_ms": 121.15,
+      "peak_rss_mb": 588.9,
+      "exact_req_match": "N/A (4-bit quantized)",
+      "records": [
+        {
+          "req_id": "rt-r00-p32",
+          "prompt_tokens": 32,
+          "gen_tokens": 17,
+          "service_ttft_ms": 497.4,
+          "tpot_ms": 109.13,
+          "e2e_ms": 2279.71
+        },
+        {
+          "req_id": "rt-r01-p64",
+          "prompt_tokens": 64,
+          "gen_tokens": 20,
+          "service_ttft_ms": 721.49,
+          "tpot_ms": 92.16,
+          "e2e_ms": 2512.73
+        },
+        {
+          "req_id": "rt-r02-p128",
+          "prompt_tokens": 128,
+          "gen_tokens": 19,
+          "service_ttft_ms": 961.92,
+          "tpot_ms": 106.1,
+          "e2e_ms": 2907.17
+        },
+        {
+          "req_id": "rt-r03-p192",
+          "prompt_tokens": 192,
+          "gen_tokens": 19,
+          "service_ttft_ms": 1005.29,
+          "tpot_ms": 123.27,
+          "e2e_ms": 3257.49
+        }
+      ]
+    }
+  ]
+}

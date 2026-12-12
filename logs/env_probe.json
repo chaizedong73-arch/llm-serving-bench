@@ -1,0 +1,34 @@
+{
+  "probed_at_utc": "2026-12-12T06:38:15+00:00",
+  "git_commit": "c9579e288116219642d11786e5e2456c57264be6",
+  "py_platform": "win32",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.9",
+  "python_executable": "<repo>/.venv/Scripts/python.exe",
+  "cpu_name": "AMD Ryzen 7 8745HS w/ Radeon 780M Graphics",
+  "cpu_cores_physical": 8,
+  "cpu_cores_logical": 16,
+  "ram_total_gb": 15.3,
+  "gpu": {
+    "nvidia_cuda_available": false,
+    "notes": "CPU-only machine; no NVIDIA GPU. CUDA/Triton work is Colab T4 only."
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5",
+    "psutil": "7.2.2"
+  },
+  "onnxruntime_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "wsl": {
+    "installed": true,
+    "distros_listing": "NAME STATE VERSION * Ubuntu Running 2"
+  },
+  "torch_num_threads": 8,
+  "torch_cuda_available": false,
+  "torch_mkldnn": true
+}

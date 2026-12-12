@@ -1,0 +1,406 @@
+{
+  "run_id": "compare_hf_vs_paged_cb_20261212T063628Z",
+  "started_at_utc": "2026-12-12T06:36:28+00:00",
+  "env": {
+    "probed_at_utc": "2026-12-12T06:31:04+00:00",
+    "git_commit": "4f704e509ae170a1edebbdb42d524b2ffdb9d60f",
+    "py_platform": "win32",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.9",
+    "python_executable": "<repo>/.venv/Scripts/python.exe",
+    "cpu_name": "AMD Ryzen 7 8745HS w/ Radeon 780M Graphics",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 15.3,
+    "gpu": {
+      "nvidia_cuda_available": false,
+      "notes": "CPU-only machine; no NVIDIA GPU. CUDA/Triton work is Colab T4 only."
+    },
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.5.5",
+      "psutil": "7.2.2"
+    },
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "wsl": {
+      "installed": true,
+      "distros_listing": "NAME STATE VERSION * Ubuntu Running 2"
+    },
+    "torch_num_threads": 8,
+    "torch_cuda_available": false,
+    "torch_mkldnn": true
+  },
+  "config": {
+    "model": ".models/Qwen2.5-0.5B-Instruct",
+    "dtype": "float32",
+    "threads": 8,
+    "prompt_dist": [
+      32,
+      128,
+      64,
+      192,
+      48,
+      160,
+      96,
+      224
+    ],
+    "num_requests": 8,
+    "gen_tokens": 32,
+    "block_size": 16,
+    "batch_sizes": [
+      2,
+      4
+    ],
+    "decoding": "greedy (do_sample=False), EOS ignored, fixed gen_tokens",
+    "cpu_only_note": "CPU-only host RAM benchmark: Paged KV benefit is host RAM block reuse and continuous-batching weight-read amortization, NOT GPU VRAM fragmentation."
+  },
+  "load_ms": 4703.3,
+  "rss_after_load_mb": 2302.5,
+  "hf_generate_b1": {
+    "name": "hf_generate_b1",
+    "max_batch_size": 1,
+    "wall_ms": 165697.73,
+    "system_throughput_tok_s": 1.54,
+    "service_ttft_p50_ms": 1716.84,
+    "service_ttft_p95_ms": 2505.51,
+    "burst_ttft_p50_ms": 74682.04,
+    "burst_ttft_p95_ms": 141512.75,
+    "tpot_p50_ms": 608.97,
+    "tpot_p95_ms": 670.24,
+    "burst_e2e_p50_ms": 95302.24,
+    "burst_e2e_p95_ms": 158845.47,
+    "peak_rss_mb": 2319.8,
+    "rss_delta_mb": 3.5,
+    "records": [
+      {
+        "req_id": "req-00-p32",
+        "prompt_tokens": 32,
+        "gen_tokens": 32,
+        "service_ttft_ms": 1757.32,
+        "burst_ttft_ms": 1758.43,
+        "tpot_ms": 594.08,
+        "service_e2e_ms": 20174.03,
+        "burst_e2e_ms": 20175.13
+      },
+      {
+        "req_id": "req-01-p128",
+        "prompt_tokens": 128,
+        "gen_tokens": 32,
+        "service_ttft_ms": 1560.35,
+        "burst_ttft_ms": 21736.06,
+        "tpot_ms": 611.49,
+        "service_e2e_ms": 20516.82,
+        "burst_e2e_ms": 40692.52
+      },
+      {
+        "req_id": "req-02-p64",
+        "prompt_tokens": 64,
+        "gen_tokens": 32,
+        "service_ttft_ms": 1344.68,
+        "burst_ttft_ms": 42037.33,
+        "tpot_ms": 607.57,
+        "service_e2e_ms": 20179.67,
+        "burst_e2e_ms": 60872.31
+      },
+      {
+        "req_id": "req-03-p192",
+        "prompt_tokens": 192,
+        "gen_tokens": 32,
+        "service_ttft_ms": 2556.06,
+        "burst_ttft_ms": 63428.81,
+        "tpot_ms": 648.2,
+        "service_e2e_ms": 22650.63,
+        "burst_e2e_ms": 83523.39
+      },
+      {
+        "req_id": "req-04-p48",
+        "prompt_tokens": 48,
+        "gen_tokens": 32,
+        "service_ttft_ms": 2411.62,
+        "burst_ttft_ms": 85935.26,
+        "tpot_ms": 682.11,
+        "service_e2e_ms": 23557.46,
+        "burst_e2e_ms": 107081.1
+      },
+      {
+        "req_id": "req-05-p160",
+        "prompt_tokens": 160,
+        "gen_tokens": 32,
+        "service_ttft_ms": 1676.35,
+        "burst_ttft_ms": 108757.74,
+        "tpot_ms": 610.36,
+        "service_e2e_ms": 20597.74,
+        "burst_e2e_ms": 127679.13
+      },
+      {
+        "req_id": "req-06-p96",
+        "prompt_tokens": 96,
+        "gen_tokens": 32,
+        "service_ttft_ms": 1218.26,
+        "burst_ttft_ms": 128897.5,
+        "tpot_ms": 555.56,
+        "service_e2e_ms": 18440.75,
+        "burst_e2e_ms": 146119.99
+      },
+      {
+        "req_id": "req-07-p224",
+        "prompt_tokens": 224,
+        "gen_tokens": 32,
+        "service_ttft_ms": 2185.42,
+        "burst_ttft_ms": 148305.57,
+        "tpot_ms": 561.02,
+        "service_e2e_ms": 19577.5,
+        "burst_e2e_ms": 165697.65
+      }
+    ]
+  },
+  "paged_cb_runs": [
+    {
+      "name": "paged_cb_b2",
+      "max_batch_size": 2,
+      "block_size": 16,
+      "wall_ms": 66833.71,
+      "system_throughput_tok_s": 3.83,
+      "service_ttft_p50_ms": 1956.87,
+      "service_ttft_p95_ms": 2737.86,
+      "burst_ttft_p50_ms": 27858.51,
+      "burst_ttft_p95_ms": 53586.64,
+      "tpot_p50_ms": 448.63,
+      "tpot_p95_ms": 501.12,
+      "burst_e2e_p50_ms": 41848.68,
+      "burst_e2e_p95_ms": 66833.6,
+      "peak_rss_mb": 2309.1,
+      "rss_delta_mb": 151.1,
+      "exact_req_match": "8/8",
+      "exact_tok_match": "256/256",
+      "pool_stats": {
+        "num_blocks": 32,
+        "block_size": 16,
+        "pool_mb": 12.0,
+        "peak_blocks_used": 24,
+        "peak_logical_mb": 9.0,
+        "total_allocs": 75,
+        "total_frees": 75,
+        "blocks_reused": 43,
+        "reuse_ratio": 0.5733,
+        "leaked_blocks": 0
+      },
+      "records": [
+        {
+          "req_id": "req-00-p32",
+          "prompt_tokens": 32,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1500.43,
+          "burst_ttft_ms": 1500.83,
+          "tpot_ms": 473.68,
+          "service_e2e_ms": 16184.52,
+          "burst_e2e_ms": 16184.91,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-01-p128",
+          "prompt_tokens": 128,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2149.71,
+          "burst_ttft_ms": 3650.74,
+          "tpot_ms": 404.33,
+          "service_e2e_ms": 14683.88,
+          "burst_e2e_ms": 16184.91,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-02-p64",
+          "prompt_tokens": 64,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1701.15,
+          "burst_ttft_ms": 17886.88,
+          "tpot_ms": 509.49,
+          "service_e2e_ms": 17495.2,
+          "burst_e2e_ms": 33680.93,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-03-p192",
+          "prompt_tokens": 192,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2662.51,
+          "burst_ttft_ms": 20549.51,
+          "tpot_ms": 423.59,
+          "service_e2e_ms": 15793.94,
+          "burst_e2e_ms": 33680.93,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-04-p48",
+          "prompt_tokens": 48,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1486.07,
+          "burst_ttft_ms": 35167.51,
+          "tpot_ms": 479.0,
+          "service_e2e_ms": 16334.99,
+          "burst_e2e_ms": 50016.43,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-05-p160",
+          "prompt_tokens": 160,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2408.12,
+          "burst_ttft_ms": 37575.69,
+          "tpot_ms": 401.31,
+          "service_e2e_ms": 14848.86,
+          "burst_e2e_ms": 50016.43,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-06-p96",
+          "prompt_tokens": 96,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1764.02,
+          "burst_ttft_ms": 51780.59,
+          "tpot_ms": 485.58,
+          "service_e2e_ms": 16817.03,
+          "burst_e2e_ms": 66833.6,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-07-p224",
+          "prompt_tokens": 224,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2778.44,
+          "burst_ttft_ms": 54559.13,
+          "tpot_ms": 395.95,
+          "service_e2e_ms": 15052.91,
+          "burst_e2e_ms": 66833.6,
+          "exact_match_hf": true
+        }
+      ]
+    },
+    {
+      "name": "paged_cb_b4",
+      "max_batch_size": 4,
+      "block_size": 16,
+      "wall_ms": 72494.07,
+      "system_throughput_tok_s": 3.53,
+      "service_ttft_p50_ms": 1981.72,
+      "service_ttft_p95_ms": 2879.82,
+      "burst_ttft_p50_ms": 22924.65,
+      "burst_ttft_p95_ms": 43620.92,
+      "tpot_p50_ms": 1021.74,
+      "tpot_p95_ms": 1120.45,
+      "burst_e2e_p50_ms": 54317.46,
+      "burst_e2e_p95_ms": 72493.63,
+      "peak_rss_mb": 2323.9,
+      "rss_delta_mb": 153.1,
+      "exact_req_match": "8/8",
+      "exact_tok_match": "256/256",
+      "pool_stats": {
+        "num_blocks": 64,
+        "block_size": 16,
+        "pool_mb": 24.0,
+        "peak_blocks_used": 41,
+        "peak_logical_mb": 15.375,
+        "total_allocs": 75,
+        "total_frees": 75,
+        "blocks_reused": 11,
+        "reuse_ratio": 0.1467,
+        "leaked_blocks": 0
+      },
+      "records": [
+        {
+          "req_id": "req-00-p32",
+          "prompt_tokens": 32,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1417.9,
+          "burst_ttft_ms": 1418.07,
+          "tpot_ms": 1120.1,
+          "service_e2e_ms": 36141.12,
+          "burst_e2e_ms": 36141.29,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-01-p128",
+          "prompt_tokens": 128,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2212.71,
+          "burst_ttft_ms": 3631.02,
+          "tpot_ms": 1048.72,
+          "service_e2e_ms": 34722.98,
+          "burst_e2e_ms": 36141.29,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-02-p64",
+          "prompt_tokens": 64,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1833.03,
+          "burst_ttft_ms": 5479.88,
+          "tpot_ms": 989.08,
+          "service_e2e_ms": 32494.45,
+          "burst_e2e_ms": 36141.29,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-03-p192",
+          "prompt_tokens": 192,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2615.57,
+          "burst_ttft_ms": 8095.53,
+          "tpot_ms": 904.7,
+          "service_e2e_ms": 30661.34,
+          "burst_e2e_ms": 36141.29,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-04-p48",
+          "prompt_tokens": 48,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1612.11,
+          "burst_ttft_ms": 37753.78,
+          "tpot_ms": 1120.64,
+          "service_e2e_ms": 36351.96,
+          "burst_e2e_ms": 72493.63,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-05-p160",
+          "prompt_tokens": 160,
+          "gen_tokens": 32,
+          "service_ttft_ms": 2130.41,
+          "burst_ttft_ms": 39884.27,
+          "tpot_ms": 1051.91,
+          "service_e2e_ms": 34739.77,
+          "burst_e2e_ms": 72493.63,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-06-p96",
+          "prompt_tokens": 96,
+          "gen_tokens": 32,
+          "service_ttft_ms": 1757.79,
+          "burst_ttft_ms": 41656.42,
+          "tpot_ms": 994.75,
+          "service_e2e_ms": 32595.0,
+          "burst_e2e_ms": 72493.63,
+          "exact_match_hf": true
+        },
+        {
+          "req_id": "req-07-p224",
+          "prompt_tokens": 224,
+          "gen_tokens": 32,
+          "service_ttft_ms": 3022.11,
+          "burst_ttft_ms": 44678.72,
+          "tpot_ms": 897.26,
+          "service_e2e_ms": 30837.02,
+          "burst_e2e_ms": 72493.63,
+          "exact_match_hf": true
+        }
+      ]
+    }
+  ]
+}

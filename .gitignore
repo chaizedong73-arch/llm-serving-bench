@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.models/
+results/raw/
+logs/smoke_ci/
+logs/repro_timing.json
